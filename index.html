@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة حب الى روزان❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* BACKGROUND HEARTS */
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ff9db5;
+            opacity: 0;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(0.7);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.25;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            position: relative;
+            width: 360px;
+            height: 420px;
+            z-index: 5;
+            cursor: pointer;
+        }
+
+        /* LETTER – hidden behind everything when closed */
+        .letter {
+            position: absolute;
+            width: 300px;
+            height: 230px;
+            background: #fffdfb;
+            left: 30px;
+            top: 185px;                     /* inside the envelope */
+            border-radius: 12px;
+            padding: 28px 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            transition: 1s ease;
+            z-index: 0;                     /* BELOW the envelope back (z-index:1) */
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* When opened – rise above everything */
+        .container.open .letter {
+            transform: translateY(-235px);
+            z-index: 20;                   /* above all envelope parts */
+        }
+
+        /* TITLE */
+        .title {
+            text-align: center;
+            color: #e11d48;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* MESSAGE */
+        .message {
+            text-align: center;
+            line-height: 1.8;
+            color: #444;
+            font-size: 15px;
+            white-space: pre-line;
+        }
+
+        /* ENVELOPE */
+        .envelope {
+            position: absolute;
+            width: 360px;
+            height: 240px;
+            bottom: 0;
+            left: 0;
+        }
+
+        /* BACK */
+        .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ff4d6d;
+            border-radius: 0 0 14px 14px;
+            z-index: 1;
+        }
+
+        /* FLAP */
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-top: 130px solid #ff758f;
+            transform-origin: top;
+            transition: 1s ease;
+            z-index: 5;
+        }
+
+        /* OPEN FLAP */
+        .container.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* FRONT OF ENVELOPE */
+        .front {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-bottom: 130px solid #ff5c7c;
+            z-index: 4;
+        }
+
+        /* LEFT FOLD – properly placed at the top */
+        .left {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-top: 120px solid transparent;
+            border-bottom: 120px solid transparent;
+            border-left: 180px solid #ff6f91;
+            z-index: 3;
+        }
+
+        /* RIGHT FOLD – properly placed at the top */
+        .right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-top: 120px solid transparent;
+            border-bottom: 120px solid transparent;
+            border-right: 180px solid #ff85a1;
+            z-index: 3;
+        }
+
+        /* HEART BUTTON */
+        .heartSeal {
+            position: absolute;
+            bottom: 105px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 55px;
+            height: 55px;
+            background: #ff8fab;
+            border-radius: 50%;
+            z-index: 6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* MOBILE */
+        @media (max-width: 450px) {
+            .container {
+                transform: scale(0.88);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEARTS -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- MUSIC -->
+    <audio id="music" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MAIN -->
+    <div class="container" id="container">
+        <!-- LETTER -->
+        <div class="letter">
+            <div class="title">إليكِ ❤️</div>
+            <div class="message">
+                أنتِ النبض الذي
+                يُطمئن قلبي،
+                والابتسامة التي
+                تُضيء أيامي.
+
+                وكل مرة أتحدث معكِ،
+                أشعر وكأن العالم
+                أصبح مكانًا أجمل.
+            </div>
+        </div>
+
+        <!-- ENVELOPE -->
+        <div class="envelope">
+            <div class="back"></div>
+            <div class="left"></div>
+            <div class="right"></div>
+            <div class="front"></div>
+            <div class="flap"></div>
+            <div class="heartSeal">❤</div>
+        </div>
+    </div>
+
+    <script>
+        /* OPEN / CLOSE */
+        const container = document.getElementById('container');
+        container.addEventListener('click', () => {
+            container.classList.toggle('open');
+            const music = document.getElementById('music');
+            music.play().catch(() => {});
+        });
+
+        /* FLOATING HEARTS */
+        const hearts = document.getElementById('hearts');
+        for (let i = 0; i < 18; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 40 + 30) + 'px';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 8 + 's';
+            hearts.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
